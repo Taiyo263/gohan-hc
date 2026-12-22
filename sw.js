@@ -1,12 +1,12 @@
 // アプリ本体を端末に保存して、2回目からは通信を待たずに開く。更新は裏で取りに行き、次に開いたときに反映する。
-const SHELL = 'hc-shell-v2', IMG = 'hc-img', FONT = 'hc-font';
+const SHELL = 'hcB-shell-v2', IMG = 'hcB-img', FONT = 'hcB-font';
 const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.add(new Request('index.html', { cache: 'reload' }))   // 本体だけは必ず入れる
     .then(() => Promise.all(EXTRA.map((f) => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {   // 古い版の本体だけ消す（ほかの保存には触らない）
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('hc-shell-') === 0 && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('hcB-shell-') === 0 && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 function refresh(c, key, req) { return fetch(req).then((res) => (res.ok ? c.put(key, res.clone()).then(() => res) : res)); }
 function trim(c, max, drop) { return c.keys().then((ks) => (ks.length > max ? Promise.all(ks.slice(0, drop).map((k) => c.delete(k))) : null)).catch(() => {}); }

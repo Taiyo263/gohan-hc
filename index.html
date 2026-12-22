@@ -1282,10 +1282,10 @@ h2 a u{text-decoration:none;border-bottom:2px solid var(--y)}
 (function () {
 'use strict';
 var app = document.getElementById('app');
-var LS; try { LS = window.localStorage; LS.getItem('hc.s'); } catch (e) { LS = { getItem: function () { return null; }, setItem: function () {} }; }
+var LS; try { LS = window.localStorage; LS.getItem('hcB.s'); } catch (e) { LS = { getItem: function () { return null; }, setItem: function () {} }; }
 function load(k, d) { try { var v = LS.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function save(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { toast('保存できませんでした'); } }
-var S = load('hc.s', null);
+var S = load('hcB.s', null);
 // 保存データの手当て：欠けている項目・形のちがう項目は 空にして読む（前の版のデータや、書きこみの途中で切れたデータでも開けるように）
 if (!S || typeof S !== 'object' || Array.isArray(S)) S = {};
 ['have', 'recent', 'seen', 'fav'].forEach(function (k) { S[k] = Array.isArray(S[k]) ? S[k].filter(function (x) { return typeof x === 'string'; }) : []; });
@@ -1296,7 +1296,7 @@ if (S.ask && !Array.isArray(S.ask)) S.ask = [];
 ['stk', 'tip'].forEach(function (k) { if (S[k] && (typeof S[k] !== 'object' || Array.isArray(S[k]))) S[k] = {}; });
 if (S.stk) Object.keys(S.stk).forEach(function (k) { if (!Array.isArray(S.stk[k])) delete S.stk[k]; });
 if (S.fb && !Array.isArray(S.fb)) S.fb = [];
-var CFG = load('hc.cfg', null); if (!CFG || typeof CFG !== 'object') CFG = { kid: '', papa: '' };
+var CFG = load('hcB.cfg', null); if (!CFG || typeof CFG !== 'object') CFG = { kid: '', papa: '' };
 // 初回の合言葉画面ではまだ data.bin を読めないため、LG の停止だけ先に反映する。
 function logOff() { return D ? CFG.prof?.lg === false : 'off' === 'off' || CFG.prof?.lg === false; }
 function hasKid() { return !CFG.prof || (CFG.prof.photos !== false && !!CFG.prof.kid); }
@@ -1304,13 +1304,13 @@ function oneCooker() { return CFG.prof?.hs === false && CFG.prof.kon === true; }
 function konRole(p) { return p.role || (['main','side'].includes(CFG.prof?.konRole) ? CFG.prof.konRole : 'mix'); }
 function hasKon() { return CFG.prof?.kon !== false; }
 var keepT = 0;
-function keepNow() { clearTimeout(keepT); keepT = 0; save('hc.s', S); }
+function keepNow() { clearTimeout(keepT); keepT = 0; save('hcB.s', S); }
 function keep() { if (!keepT) keepT = setTimeout(keepNow, 400); }
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && keepT) keepNow(); });
 window.addEventListener('pagehide', function () { if (keepT) keepNow(); });
 var D = null, R = [], BYID = {}, KEYS = [], KINFO = {}, PH = [], SALE = {}, SALEON = false;
-var APPV = '1222-1527', PHV = '';
-var APPH = 'dda4a53f0a27', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
+var APPV = '1222-1626', PHV = '';
+var APPH = '4c47cce9a963', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
 var PHOTO = 'https://healsio.s3.ap-northeast-1.amazonaws.com/recipe-photo/jp/recipe/photo/';
 var PAGE = 'https://cocoroplus.jp.sharp/kitchen/recipe/hotcook/KN-HW24G/', PAGE_HS = 'https://cocoroplus.jp.sharp/kitchen/recipe/healsio/AX-RS1C/', HASHS = false;
 function pageOf(r) { return (r && r.d ? PAGE_HS : PAGE) + (r ? r.i : ''); }
@@ -1342,7 +1342,7 @@ var IC = {
 
 /* ---------- 端末の中の保存（大きいもの） ---------- */
 var db = null;
-function idb() { return new Promise(function (res, rej) { var q = indexedDB.open('hc', 1); q.onupgradeneeded = function () { var d = q.result; d.createObjectStore('kv'); d.createObjectStore('photos', { keyPath: 'id' }); }; q.onsuccess = function () { db = q.result; res(db); }; q.onerror = function () { rej(q.error); }; }); }
+function idb() { return new Promise(function (res, rej) { var q = indexedDB.open('hcB', 1); q.onupgradeneeded = function () { var d = q.result; d.createObjectStore('kv'); d.createObjectStore('photos', { keyPath: 'id' }); }; q.onsuccess = function () { db = q.result; res(db); }; q.onerror = function () { rej(q.error); }; }); }
 function tx(store, mode, fn) { return new Promise(function (res, rej) { var t = db.transaction(store, mode), out = fn(t.objectStore(store)); t.oncomplete = function () { res(out && out.result); }; t.onerror = t.onabort = function () { rej(t.error); }; }); }
 function kvGet(k) { return tx('kv', 'readonly', function (s) { return s.get(k); }); }
 function kvSet(k, v) { return tx('kv', 'readwrite', function (s) { return s.put(v, k); }); }
@@ -1375,7 +1375,7 @@ function setData(txt) {
   KDO = oneCooker() ? [0] : [1,0];
   document.body.classList.toggle('one-cooker',oneCooker());
   KON = hasKon() ? initKon() : { slots: [], batches: {} };
-  save('hc.cfg', CFG);
+  save('hcB.cfg', CFG);
   CATS = null; buildSale(true);
   S.have = S.have.filter(function (k) { return KINFO[k]; });
 }
@@ -1517,13 +1517,13 @@ function sawIt(id) { S.seen = [id].concat(S.seen.filter(function (x) { return x 
 
 /* ---------- 使い方の記録（端末にためて、公開先で ひらいたときに まとめて送る） ---------- */
 var LG = (function () {
-  var K = 'hc.lg', st = null, tq = 0, busy = null;
+  var K = 'hcB.lg', st = null, tq = 0, busy = null;
   try { st = JSON.parse(LS.getItem(K) || 'null'); } catch (e) {}
   if (!st || !st.dev || !Array.isArray(st.q)) st = { dev: Math.random().toString(36).slice(2, 8), n: 0, q: [] };
   function save() { if (logOff()) return; clearTimeout(tq); try { LS.setItem(K, JSON.stringify(st)); } catch (e) { st.q = st.q.slice(-500); try { LS.setItem(K, JSON.stringify(st)); } catch (e2) {} } }
   function cl(x) { return String(x == null ? '' : x).replace(/[\t\r\n]+/g, ' ').slice(0, 80); }
   function add(k, d) { if (logOff()) return; try { st.n = (st.n || 0) + 1; st.q.push([st.n, Math.floor(Date.now() / 1000) + '\t' + k + '\t' + cl(d)]); if (st.q.length > 4000) st.q = st.q.slice(-4000); clearTimeout(tq); tq = setTimeout(save, 500); } catch (e) {} }
-  function test() { try { return LS.getItem('hc.lgx') === '1'; } catch (e) { return false; } }
+  function test() { try { return LS.getItem('hcB.lgx') === '1'; } catch (e) { return false; } }
   function on() { return !!(typeof D !== 'undefined' && D && D.lg && D.lg.u && D.lg.e) && (/(^|\.)github\.io$/.test(location.hostname) || test()); }
   function os() { var u = navigator.userAgent; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iOS' : /Android/.test(u) ? 'Android' : 'other'; }
   function mode() { try { return navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ? 'app' : 'tab'; } catch (e) { return 'tab'; } }
@@ -1622,7 +1622,7 @@ window.addEventListener('popstate', function (e) {
   if (!ours) mark(true);
   if (konNav) { var next = konNav; konNav = null; next(); }
 });
-function saveRoute() { try { LS.setItem('hc.r', JSON.stringify({ t: Date.now(), r: stack.slice(1).map(function (e) { return [e.name, e.p]; }) })); } catch (e) {} }
+function saveRoute() { try { LS.setItem('hcB.r', JSON.stringify({ t: Date.now(), r: stack.slice(1).map(function (e) { return [e.name, e.p]; }) })); } catch (e) {} }
 function openSheet(html, {report=false,rows}={}) {
   var w = document.createElement('div'); w.className = 'shw';
   w.voRows=rows;
@@ -1637,7 +1637,7 @@ function closeSheetDom() {
 var toastT = 0;
 // 新しい版のお知らせ：トップ画面にいるときだけ出す。「あとで」なら3時間は出さない
 function updShow() { if (!UPD || UPD === APPH || document.querySelector('.upd') || sheet || !topEl() || topEl().name !== 'home' || Date.now() - UPDL < 3 * 3600000) return; var w = document.createElement('div'); w.className = 'upd'; w.innerHTML = '<div class="box"><b>新しい版が できたよ</b><p>アプリを 新しくしてね。<br>下のボタンを押すと すぐ 入れかわります</p><button class="go tap" data-act="updgo">いま 新しくする</button><button class="later tap" data-act="updlater">あとで</button></div>'; app.appendChild(w); }
-function updNews() { if (!hasKon() || CFG.prof?.news===false) return; var at = 0, day = ''; try { at = +localStorage.getItem('hc.news') || 0; day = localStorage.getItem('hc.newsd') || ''; } catch (e) { return; } if (!at || Date.now() - at > 24 * 3600000 || day === ymd()) return; if (document.querySelector('.upd') || sheet || !topEl() || topEl().name !== 'home') return; try { localStorage.setItem('hc.newsd', ymd()); } catch (e) {} var w = document.createElement('div'); w.className = 'upd'; w.innerHTML = '<div class="box"><b>新しくなりました</b><p>「こんだて」のカレンダーから、<br>決めたあとの料理を<br>変えられるようになりました</p><button class="go tap" data-act="updlater">OK</button></div>'; app.appendChild(w); }
+function updNews() { if (!hasKon() || CFG.prof?.news===false) return; var at = 0, day = ''; try { at = +localStorage.getItem('hcB.news') || 0; day = localStorage.getItem('hcB.newsd') || ''; } catch (e) { return; } if (!at || Date.now() - at > 24 * 3600000 || day === ymd()) return; if (document.querySelector('.upd') || sheet || !topEl() || topEl().name !== 'home') return; try { localStorage.setItem('hcB.newsd', ymd()); } catch (e) {} var w = document.createElement('div'); w.className = 'upd'; w.innerHTML = '<div class="box"><b>新しくなりました</b><p>「こんだて」のカレンダーから、<br>決めたあとの料理を<br>変えられるようになりました</p><button class="go tap" data-act="updlater">OK</button></div>'; app.appendChild(w); }
 function updCheck(v) { UPDT = Date.now(); if (v && v.a && APPH.indexOf('__') !== 0 && v.a !== APPH) { UPD = v.a; updShow(); } }
 document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible' || APPH.indexOf('__') === 0) return; if (Date.now() - UPDT > 30 * 60000) fetch('data.ver', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { updCheck(v); return dataSync(v); }).catch(function () {}); else updShow(); });   // 閉じずに裏に残ったアプリも、戻ってきたときに見る
 function toast(m) {
@@ -1746,7 +1746,7 @@ function kAgeLine(d) {
 }
 function kTalk(d, i) { var a = kAge(d), P = a >= 0 && a < 12 ? KB0 : a >= 12 && a < 24 ? KB1 : a >= 24 ? KB2 : KB0; return P[i % P.length]; }
 // 天気（江東区役所のあたりの位置で 1日1回。本人 12/1「江東区の天気にして」。読めないときは 出さない）
-function kWx() { var w = load('hc.wx', null); return w && w.d === ymd() ? w : null; }
+function kWx() { var w = load('hcB.wx', null); return w && w.d === ymd() ? w : null; }
 function kWxLine(w) {
   if (!w) return ''; var c = w.c;
   if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'ゆき だって！<br>あったかく してね';
@@ -1759,7 +1759,7 @@ function kWxLine(w) {
 function kWxGet() {
   if (kWx()) return; var t = ymd();
   fetch('https://api.open-meteo.com/v1/forecast?latitude=35.75&longitude=139.74&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-    var dd = j && j.daily; if (!dd || !dd.weather_code) return; save('hc.wx', { d: t, c: +dd.weather_code[0], mx: +dd.temperature_2m_max[0], mn: +dd.temperature_2m_min[0], n: kDayN(new Date()) });
+    var dd = j && j.daily; if (!dd || !dd.weather_code) return; save('hcB.wx', { d: t, c: +dd.weather_code[0], mx: +dd.temperature_2m_max[0], mn: +dd.temperature_2m_min[0], n: kDayN(new Date()) });
     if (stack.length === 1 && stack[0].name === 'home' && !sheet && !KLI) paintHome();
   }).catch(function () {});
 }
@@ -7475,7 +7475,7 @@ var ACT = {
     t.textContent = 'いれかえ中…'; t.disabled = true;
     fetch('index.html?fresh=' + encodeURIComponent(UPD), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('net'); return r.text(); }).then(function (txt) {
       if (txt.indexOf("var APPH = '" + UPD + "'") < 0) throw new Error('old');
-      return (window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('hc-shell-') === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.put('index.html', new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); }); })); }) : Promise.resolve()).then(function () { try { localStorage.setItem('hc.news', String(Date.now())); } catch (e) {} location.reload(); });
+      return (window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('hcB-shell-') === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.put('index.html', new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); }); })); }) : Promise.resolve()).then(function () { try { localStorage.setItem('hcB.news', String(Date.now())); } catch (e) {} location.reload(); });
     }).catch(function (e) { t.disabled = false; t.textContent = 'いま 新しくする'; toast(e && e.message === 'old' ? 'まだ 準備中みたい。少しあとで もう一度' : '電波のある所で もう一度 押してね'); });
   },
   updlater: function () { UPDL = Date.now(); var w = document.querySelector('.upd'); if (w) w.remove(); },
@@ -7924,7 +7924,7 @@ function unlock() {
 
 /* ---------- 起動 ---------- */
 function start() {
-  var s = null, hf = haveFresh(); try { s = JSON.parse(LS.getItem('hc.r') || 'null'); } catch (e) {}
+  var s = null, hf = haveFresh(); try { s = JSON.parse(LS.getItem('hcB.r') || 'null'); } catch (e) {}
   if (hasKon()) konSeed();
   go('home');
   if (hasKon() && KON.draft) { HT = 'kon'; mark(false); paintHome(); go('konEdit', {}, true); return; }
