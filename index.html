@@ -1309,10 +1309,10 @@ function keep() { if (!keepT) keepT = setTimeout(keepNow, 400); }
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && keepT) keepNow(); });
 window.addEventListener('pagehide', function () { if (keepT) keepNow(); });
 var D = null, R = [], BYID = {}, KEYS = [], KINFO = {}, PH = [], SALE = {}, SALEON = false;
-var APPV = '1222-1011', PHV = '';
-var APPH = '184901406670', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
+var APPV = '1222-1234', PHV = '';
+var APPH = '87eacf9600b5', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
 var PHOTO = 'https://healsio.s3.ap-northeast-1.amazonaws.com/recipe-photo/jp/recipe/photo/';
-var PAGE = 'https://cocoroplus.jp.sharp/kitchen/recipe/hotcook/KN-HW16G/', PAGE_HS = 'https://cocoroplus.jp.sharp/kitchen/recipe/healsio/AX-RS1C/', HASHS = false;
+var PAGE = 'https://cocoroplus.jp.sharp/kitchen/recipe/hotcook/KN-HW24G/', PAGE_HS = 'https://cocoroplus.jp.sharp/kitchen/recipe/healsio/AX-RS1C/', HASHS = false;
 function pageOf(r) { return (r && r.d ? PAGE_HS : PAGE) + (r ? r.i : ''); }
 function devNm(r) { return r.d ? 'ヘルシオ' : 'ホットクック'; }
 function dvTag(r) { return HASHS ? '<span class="dvt ' + (r.d ? 'hs' : 'hc') + '">' + devNm(r) + '</span>' : ''; }   // ヘルシオの料理が入っているときだけ 札を出す
@@ -1816,7 +1816,8 @@ var SEASON = {
   秋: ['さつまいも', 'かぼちゃ', 'しめじ', 'まいたけ', 'しいたけ', 'エリンギ', 'えのき', 'きのこ', '栗', 'さんま', 'さけ', 'さば', 'れんこん', '里いも', 'ごぼう', 'いちじく']
 };
 function seasonNow() { var mo = new Date().getMonth() + 1; return mo === 12 || mo <= 2 ? '冬' : mo <= 5 ? '春' : mo <= 8 ? '夏' : '秋'; }
-function kidCat() { if (!hasKid()) return '離乳食'; return (CFG.kid || 'こども') + 'の 離乳食'; }
+function babyCat() { return hasKid() && CFG.prof?.baby !== false; }
+function kidCat() { if (!babyCat()) return '離乳食'; return (CFG.kid || 'こども') + 'の 離乳食'; }
 var MOODL = { '調理 20分まで': '20分まで', '予約で つくれる': '予約で', 'ひと皿で 完結': 'ひと皿で', '食材 3つまで': '食材3つ', '野菜 たっぷり': '野菜たっぷり', 'ごはんが すすむ': 'ごはんがすすむ', 'スープ・汁もの': 'スープ', '韓国・エスニック': 'エスニック', 'じっくり 煮こむ': 'じっくり' };
 function moodRow() {
   if (!D) return ''; var cs = cats(), by = {}; cs.forEach(function (c) { by[c.n] = c; });
@@ -1825,7 +1826,7 @@ function moodRow() {
   var pool = ['和食', '洋食', '中華', '韓国・エスニック', 'こってり', 'やさしい味', 'ごはんが すすむ', 'さっぱり', 'あったまる', '野菜 たっぷり', '食材 3つまで', 'ピリ辛', 'スープ・汁もの', 'つくりおき', '調理 20分まで', '予約で つくれる', 'じっくり 煮こむ'].filter(function (n) { return first.indexOf(n) < 0 && by[n]; });
   var s = dn * 9301 + 49297, rnd = function () { s = (s * 233280 + 1013904223) % 4294967296; return s / 4294967296; };
   for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-  var names = first.filter(function (n) { return by[n]; }).concat(pool.slice(0, 3)); if (hasKid() && by[kn]) names.push(kn);
+  var names = first.filter(function (n) { return by[n]; }).concat(pool.slice(0, 3)); if (babyCat() && by[kn]) names.push(kn);
   if (!names.length) return '';
   var used = {}; return '<div class="mood"><h3>きょうは どんな気分？</h3><div class="mdx">' + names.map(function (n, i) {
     var c = by[n], isK = n === kn, mx = Math.min(c.l.length, 12), r = c.l[(dn + i * 7) % mx]; for (var q = 1; q < mx && used[r.i]; q++) r = c.l[(dn + i * 7 + q) % mx]; used[r.i] = 1; var kp = isK && PH.length ? PH[(dn + 3) % PH.length] : null;
@@ -7340,7 +7341,7 @@ function cats() {
     ['a', seasonNow() + 'が旬の 食材で', function (r) { return meal(r) && r.main.some(function (k) { return SE.indexOf(k) >= 0; }); }],
     ['a', 'じっくり 煮こむ', function (r) { return meal(r) && !r.d && r.t >= 60 && (r.ty === 1 || r.ty === 3 || r.ty === 4); }],
     ['a', 'つくりおき', function (r) { return r.mp === 1 && !baby(r); }],
-    [hasKid() ? 'b' : 'j', kidCat(), baby],
+    [babyCat() ? 'b' : 'j', kidCat(), baby],
     // こんだての役
     ['j', 'メインのおかず', function (r) { return r.ty === 1 && !baby(r); }],
     ['j', '副菜', function (r) { return r.ty === 2 && !baby(r); }],
