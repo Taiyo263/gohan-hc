@@ -1309,8 +1309,8 @@ function keep() { if (!keepT) keepT = setTimeout(keepNow, 400); }
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && keepT) keepNow(); });
 window.addEventListener('pagehide', function () { if (keepT) keepNow(); });
 var D = null, R = [], BYID = {}, KEYS = [], KINFO = {}, PH = [], SALE = {}, SALEON = false;
-var APPV = '1221-2125', PHV = '';
-var APPH = '6a13e1f6af3e', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
+var APPV = '1222-1011', PHV = '';
+var APPH = '184901406670', UPD = '', UPDL = 0, UPDT = 0;   // 本体の版（pack.js が index.html の中身から入れる）／公開先にある新しい版／「あとで」を押した時刻／最後に版を見た時刻   // アプリの版（公開の日時）と 端末の写真の版
 var PHOTO = 'https://healsio.s3.ap-northeast-1.amazonaws.com/recipe-photo/jp/recipe/photo/';
 var PAGE = 'https://cocoroplus.jp.sharp/kitchen/recipe/hotcook/KN-HW16G/', PAGE_HS = 'https://cocoroplus.jp.sharp/kitchen/recipe/healsio/AX-RS1C/', HASHS = false;
 function pageOf(r) { return (r && r.d ? PAGE_HS : PAGE) + (r ? r.i : ''); }
@@ -1705,7 +1705,7 @@ var KLI = 0, KSH = 0;
 /* きょうの ひとこと（はは＝おかあさん、ちち＝おとうさん） */
 var KWD = ['にちようび', 'げつようび', 'かようび', 'すいようび', 'もくようび', 'きんようび', 'どようび'];
 var KWK = ['にちようび。<br>みんなで ゆっくり しよ', 'げつようび。<br>ぼちぼち いこうね', 'かようび。<br>きょうも よろしくね', 'すいようび。<br>しゅうの まんなか だよ', 'もくようび。<br>あと すこし！', 'きんようび！<br>いっしゅうかん おつかれさま', 'どようび！<br>のんびり しようね'];
-var KTH = ['はは、いつも<br>ありがとう', 'ははの ごはん、<br>だいすき', 'むりしないでね。<br>はは が いちばん', 'ちちも<br>はは に ありがとう だって', 'はは と ちちと<br>いっしょに いただきます', 'はは、きょうも<br>ごきげんで いこうね'];
+var KTH = ['ママ、いつも<br>ありがとう', 'ママの ごはん、<br>だいすき', 'むりしないでね。<br>ママ が いちばん', 'パパも<br>ママ に ありがとう だって', 'みんなで いっしょに<br>いただきます', 'ママ、きょうも<br>ごきげんで いこうね'];
 var KSE = { 1: ['さむいね。<br>おなべ たべたいな', 'ふゆの だいこん、<br>あまくて おいしいって'], 2: ['まだ さむいね。<br>あったかいの たべたいな', 'ほうれんそうが<br>おいしい きせつ だよ'], 3: ['はるキャベツ、<br>やわらかくて おいしいって', 'すこしずつ<br>あったかく なってきたね'], 4: ['しんたまねぎ、<br>あまくて おいしいって', 'さくら さいたかな？'], 5: ['しんじゃが の<br>きせつ だよ', 'かぜが<br>きもちいいね'], 6: ['あめの日は<br>おうちで ことこと', 'じめじめ するね。<br>さっぱりしたの どう？'], 7: ['なすや トマトが<br>おいしい きせつ だよ', 'あついね。<br>みず のんでね'], 8: ['あついね。<br>さっぱりしたの どう？', 'とうもろこし、<br>あまくて おいしいって'], 9: ['さんまや さつまいもの<br>きせつ だよ', 'すずしく<br>なってきたね'], 10: ['きのこが<br>おいしい きせつ だよ', 'あきだね。<br>くりごはん たべたいな'], 11: ['さむく<br>なってきたね', 'りんごや さつまいもが<br>おいしいって'], 12: ['ゆずや かぼちゃで<br>からだ ぽかぽか', 'もうすぐ<br>おしょうがつ だね'] };
 function kNthSun(y, m, n) { var f = new Date(y, m - 1, 1).getDay(); return 1 + (7 - f) % 7 + (n - 1) * 7; }   // m月の n番めの日曜の日にち
 function kidEvent(d) {
@@ -1713,11 +1713,11 @@ function kidEvent(d) {
   if (k >= 101 && k <= 103) return 'あけまして<br>おめでとう！';
   if (k === 107) return 'きょうは ななくさ。<br>おかゆの 日 だよ';
   if (m === 2 && dd === (y % 4 === 1 ? 2 : 3)) return 'きょうは せつぶん。<br>おには そと！';
-  if (k === 214) return 'バレンタイン！<br>ちちに チョコ あげる？';
+  if (k === 214) return 'バレンタイン！<br>パパに チョコ あげる？';
   if (k === 303) return 'ひなまつり！<br>ちらしずし たべたいな';
   if (k === 505) return 'こどもの日！<br>かしわもち たべたいな';
-  if (m === 5 && dd === kNthSun(y, 5, 2)) return 'ははの日！<br>はは、いつも ありがとう';
-  if (m === 6 && dd === kNthSun(y, 6, 3)) return 'ちちの日！<br>ちちにも ありがとう';
+  if (m === 5 && dd === kNthSun(y, 5, 2)) return 'ははの日！<br>ママ、いつも ありがとう';
+  if (m === 6 && dd === kNthSun(y, 6, 3)) return 'ちちの日！<br>パパにも ありがとう';
   if (k === 707) return 'たなばた！<br>ねがいごと なににする？';
   if (k === 1031) return 'ハロウィン！<br>かぼちゃの りょうり どう？';
   if (k === 1221 || k === 1222) return 'そろそろ とうじ。<br>かぼちゃと ゆず だよ';
@@ -1726,20 +1726,20 @@ function kidEvent(d) {
   return '';
 }
 // こどもからの メッセージ（ふつうの やさしい言葉。喃語は使わない）
-var KB0 = ['はは の ごはん、<br>たのしみ だな', 'はは と いっしょだと<br>うれしいな', 'きょうも<br>いっしょに いようね', 'はは の こえ、<br>だいすき', 'ぎゅって してくれて<br>ありがとう', 'はは の えがお、<br>だいすき', 'いっしょに<br>おさんぽ いきたいな', 'きょうの ごはん、<br>なにかな？'];
+var KB0 = ['ママ の ごはん、<br>たのしみ だな', 'ママ と いっしょだと<br>うれしいな', 'きょうも<br>いっしょに あそぼうね', 'ママ の こえ、<br>だいすき', 'ぎゅって してくれて<br>ありがとう', 'ママ の えがお、<br>だいすき', 'いっしょに<br>おさんぽ いきたいな', 'きょうの ごはん、<br>なにかな？'];
 var KB1 = KB0, KB2 = KB0;
 // いやし（ほっと する一言。受け取り方で 傷つきうる言葉は 入れない）
-var KHL = ['はは の だっこ、<br>せかいいち あったかい', 'いっしょに<br>おひるね したいな', 'はは が わらうと、<br>うれしくなる', 'おむつ かえてくれて<br>いつも ありがとう', 'ははの うた、<br>また きかせてね', 'よるも そばに いてくれて<br>ありがとね', 'はは、いつも<br>がんばってくれて ありがとう', 'ははの においで<br>あんしん するんだ', 'いつか いっしょに<br>りょうり しようね', 'ははの て、<br>やさしくて すき', 'はは の こ で<br>しあわせ だよ'];
+var KHL = ['ママ の だっこ、<br>あったかくて すき', 'ママ が わらうと、<br>うれしくなる', 'ママの うた、<br>また きかせてね', 'いつも そばに いてくれて<br>ありがとね', 'ママ、いつも<br>がんばってくれて ありがとう', 'いつか いっしょに<br>りょうり しようね', 'ママの て、<br>やさしくて すき', 'きょうも いちにち<br>おつかれさま', 'ママ と たべる ごはんが<br>いちばん おいしい', 'むりせず<br>ゆっくり いこうね'];
 // たまに出る 特別な一言（★で始まる＝キラッと出す）
-var KRA = ['★ひみつだよ。<br>はは が いちばん すき', '★うまれてきて よかった。<br>はは の こ で よかった', '★きょうは とくべつ。<br>はは に ぎゅー', '★ちちには ないしょ。<br>はは が せかいいち', '★おおきくなったら<br>はは に ごはん つくるね', '★はは、いつも<br>みてるよ。ありがとう'];
+var KRA = ['★ママ、<br>だいすき！', '★きょうは とくべつ。<br>ママ に ぎゅー', '★おおきくなったら<br>ママ に ごはん つくるね', '★ママ、いつも<br>ありがとう。だいすき'];
 var KRARE = null;
 function kDayN(d) { return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
 // 誕生日からの月数（誕生日が分からないときは -1）
 function kAge(d) { var b = /^(\d{4})-(\d\d)-(\d\d)$/.exec(CFG.bd || ''); if (!b) return -1; var m = (d.getFullYear() - b[1]) * 12 + (d.getMonth() + 1 - b[2]); if (d.getDate() < +b[3]) m--; return m; }
 function kAgeLine(d) {
   var b = /^(\d{4})-(\d\d)-(\d\d)$/.exec(CFG.bd || ''); if (!b) return ''; var a = kAge(d);
-  if (d.getMonth() + 1 === +b[2] && d.getDate() === +b[3] && a >= 12) return a === 12 ? 'きょうで 1さい！<br>はは、うんでくれて ありがとう' : 'おたんじょうび！<br>はは、いつも ありがとう';
-  if (d.getDate() === +b[3] && a >= 1) return 'きょうで ' + (a < 12 ? a + 'かげつ' : Math.floor(a / 12) + 'さい' + (a % 12 ? ' ' + a % 12 + 'かげつ' : '')) + '！<br>はは、いつも ありがとう';
+  if (d.getMonth() + 1 === +b[2] && d.getDate() === +b[3] && a >= 12) return a === 12 ? 'きょうで 1さい！<br>ママ、うんでくれて ありがとう' : 'おたんじょうび！<br>ママ、いつも ありがとう';
+  if (d.getDate() === +b[3] && a >= 1) return 'きょうで ' + (a < 12 ? a + 'かげつ' : Math.floor(a / 12) + 'さい' + (a % 12 ? ' ' + a % 12 + 'かげつ' : '')) + '！<br>ママ、いつも ありがとう';
   if (a % 12 === 11) { var nb = new Date(d.getFullYear() + (d.getMonth() + 1 > +b[2] ? 1 : 0), +b[2] - 1, +b[3]), dl = Math.round((nb - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000); if (dl > 0 && dl <= 7) return 'もうすぐ ' + (Math.floor(a / 12) + 1) + 'さい！<br>あと ' + dl + 'にち'; }
   return '';
 }
@@ -1749,7 +1749,7 @@ function kWx() { var w = load('hc.wx', null); return w && w.d === ymd() ? w : nu
 function kWxLine(w) {
   if (!w) return ''; var c = w.c;
   if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'ゆき だって！<br>あったかく してね';
-  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return w.n % 2 ? 'あめの日は<br>はは と ごろごろ' : 'あめ だね。<br>おうちで ことこと しよ';
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return w.n % 2 ? 'あめの日は<br>ママ と ごろごろ' : 'あめ だね。<br>おうちで ことこと しよ';
   if (w.mx >= 30) return 'きょうは あついよ。<br>みず のんでね';
   if (w.mx <= 9) return 'きょうは さむいよ。<br>あったかいの たべよ';
   if (c <= 1) return 'いい てんき！<br>おせんたく びより';
@@ -1757,7 +1757,7 @@ function kWxLine(w) {
 }
 function kWxGet() {
   if (kWx()) return; var t = ymd();
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=35.67&longitude=139.82&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=35.75&longitude=139.74&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     var dd = j && j.daily; if (!dd || !dd.weather_code) return; save('hc.wx', { d: t, c: +dd.weather_code[0], mx: +dd.temperature_2m_max[0], mn: +dd.temperature_2m_min[0], n: kDayN(new Date()) });
     if (stack.length === 1 && stack[0].name === 'home' && !sheet && !KLI) paintHome();
   }).catch(function () {});
@@ -1768,7 +1768,7 @@ function kMadeLine(id, today) {
   if (!today) return 'きのうの ' + esc(shortName(r, 8)) + '、<br>おいしかった？';
   var before = hs.filter(function (h) { return h.d < ymd(); }).map(function (h) { return h.d; }).sort(); var last = before[before.length - 1];
   if (last && daysAgo(last) >= 30) return 'ひさしぶりの ' + esc(shortName(r, 8)) + '！<br>なつかしいね';
-  if (n >= 2) return nm + '、<br>' + n + 'かいめ！ ははの とくいだね';
+  if (n >= 2) return nm + '、<br>' + n + 'かいめ！ ママの とくいだね';
   return nm + '、<br>つくってくれて ありがとう';
 }
 // その日の ひとこと（日付で決まる。1日のあいだは同じ。6種類を順に）
